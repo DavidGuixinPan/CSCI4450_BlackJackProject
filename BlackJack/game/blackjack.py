@@ -94,18 +94,3 @@ class Round:
         print("Dealer (final):", ", ".join(str(c) for c in self.dealer.hand), f"(Value: {self.dealer.hand_value()})")
         return self.determine_winner()
 
-if __name__ == "__main__":
-    deck = Deck()
-    if hasattr(deck, "shuffle"):
-        deck.shuffle()
-
-    player = Player("Player")
-    rnd = Round(deck, player, Dealer())
-
-    result = rnd.play()
-    if result == "Player":
-        print("Player wins!")
-    elif result == "Dealer":
-        print("Dealer wins!")
-    else:
-        print("Push (tie).")
